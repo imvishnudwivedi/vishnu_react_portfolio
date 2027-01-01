@@ -5,7 +5,7 @@ import "./globals.css";
 
 const hanken = Hanken_Grotesk({ subsets: ["latin"], variable: "--font-hanken" });
 
-const description = `${profile.name}, ${profile.role} in ${profile.location}. .NET 8, React, Next.js, AWS, Azure and agentic AI.`;
+const description = `${profile.name}, ${profile.role} in ${profile.location}. C# / .NET, React, Next.js, NestJS, AWS, Azure and agentic AI.`;
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
 

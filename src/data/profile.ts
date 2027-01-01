@@ -11,38 +11,45 @@ export const profile = {
     { label: "Twitter", href: "https://twitter.com/imvishnudwivedi" },
   ],
   intro:
-    "I build digital banking journeys and production AI agents. At Tata Consultancy Services I work on payments for a major Australian bank, using .NET 8, React, Next.js, AWS and Azure.",
+    "I build digital banking journeys and AI agents. At Tata Consultancy Services I work on payments and trade finance for a major Australian bank, using C# / .NET, NestJS, React, Next.js, AWS and Azure.",
 };
 
 export const facts = [
   { value: "9 years", label: "building for the web" },
-  { value: "14,000+", label: "joint accounts on multi-signatory approvals" },
-  { value: "35%", label: "lower initial load latency on money transfers" },
-  { value: "40%", label: "less duplicate payload overhead" },
+  { value: "4 years", label: "on payments and trade finance systems" },
+  { value: "3", label: "banking platforms: payments, transfers and trade finance" },
+  { value: "7", label: "payment types in the domestic payments app" },
 ];
 
 export type Work = { title: string; area: string; text: string; problem?: string; approach?: string; part?: string; result?: string; stack: string[] };
 
 export const work: Work[] = [
   {
+    title: "Trade finance for business customers",
+    area: "Current project",
+    text: "Digital trade loan journeys for business and institutional banking customers, with a Next.js frontend and NestJS APIs.",
+    problem: "A trade loan passes through many steps and eligibility rules. If the frontend and the backend each keep their own copy of those rules, they drift apart.",
+    approach: "A NestJS layer owns the workflow state and the business rules, backed by event-sourced PostgreSQL and Temporal. Feature flags and entitlement checks control which actions a customer can take.",
+    part: "I work on the Next.js journeys and the NestJS layer, using typed API clients generated from OpenAPI specs.",
+    stack: ["Next.js", "NestJS", "TypeScript", "PostgreSQL", "Temporal", "OpenAPI", "LaunchDarkly"],
+  },
+  {
     title: "Digital banking and payments",
     area: "Payments",
-    text: "Domestic payment journeys covering bank transfers, PayID, BPAY and scheduled payments, with multi-signatory approvals for 14,000+ joint accounts. Idempotency checks stop the same payment going through twice.",
-    problem: "A double tap or a network retry can turn one payment into two. Joint accounts add a second risk, because some payments need more than one person to approve them.",
-    approach: "Repeated requests are caught before the ledger is touched, so no money moves twice. Multi-signatory workflows handle the approvals. DynamoDB TTL and Redis hold short-lived payment state and remove race conditions.",
-    part: "I architected the .NET 8 services and React flows, built the multi-signatory workflows, added the caching and automated the CI/CD pipelines.",
-    result: "Caching cut duplicate payload overhead by 40%",
-    stack: [".NET 8", "C#", "React", "Redux Saga", "AWS ECS", "DynamoDB", "Redis", "Azure DevOps"],
+    text: "Domestic payment journeys covering bank transfers, PayID and BPAY, with multi-signatory approvals for joint and business accounts. Idempotency checks stop the same payment going through twice.",
+    problem: "A double tap or a network retry can turn one payment into two. Joint and business accounts add a second risk, because some payments need more than one person to approve them.",
+    approach: "Repeated requests are caught before the ledger is touched, so no money moves twice. A two-step validate and submit flow checks each request, and a multi-signatory workflow handles approvals and rejections.",
+    part: "I built ASP.NET Core BFF services and React flows, owned the multi-signatory approval feature end to end, and automated CI/CD with GitHub Actions.",
+    stack: ["C#", "ASP.NET Core", "React", "Redux Saga", "FluentValidation", "Azure App Service", "GitHub Actions"],
   },
   {
     title: "International money transfer",
     area: "Payments",
-    text: "Cross-border transfers with recipient validation, real-time exchange rates and payment tracking, moving from a React and Redux app to server-rendered Next.js.",
+    text: "Cross-border transfers with payment validation, real-time exchange rates and payment tracking, moving from a React and Redux app to server-rendered Next.js.",
     problem: "An overseas transfer depends on correct recipient details, a live exchange rate and a status the customer can follow.",
-    approach: "Server-rendered Next.js and TypeScript for a faster first screen, with exchange rate locking, end-to-end payment tracking and ISO 20022 payment messages behind it.",
-    part: "I built the transfer flows in Next.js and TypeScript and integrated rate locking, payment tracking and ISO 20022 compliance.",
-    result: "35% lower initial load latency",
-    stack: ["Next.js", "TypeScript", "React", "Redux Toolkit", ".NET 8", "GraphQL", "Kafka", "ISO 20022"],
+    approach: "Server-rendered Next.js and TypeScript in front of a .NET 8 API, with real-time exchange rate quotes, SWIFT payment tracking, behavioral risk scoring and ISO 20022 payment messages.",
+    part: "I built the transfer flows in Next.js, TypeScript and GraphQL, worked on the .NET 8 API, and integrated exchange rate quotes, payment tracking and ISO 20022 messages.",
+    stack: ["Next.js", "TypeScript", ".NET 8", "GraphQL", "Oracle", "Kafka", "ISO 20022"],
   },
   {
     title: "Customer complaint router",
@@ -56,7 +63,7 @@ export const work: Work[] = [
   {
     title: "Engineering assistant and code audit",
     area: "Agentic AI",
-    text: "A Copilot agent that writes sprint reports, syncs Jira and drafts release notes, plus a multi-agent RAG that checks pull requests for missing tests and compliance gaps before deployment.",
+    text: "A Copilot agent that writes sprint reports, syncs Jira and drafts release notes, plus a RAG-based tool that checks pull requests for missing tests and compliance gaps before deployment.",
     result: "About 4 developer hours saved each week",
     stack: ["M365 Copilot Studio", "Next.js", "pgvector", "Function calling", "Azure", "AWS"],
   },
@@ -69,9 +76,11 @@ export const experience = [
     company: "Tata Consultancy Services",
     note: "Client: a major Australian bank",
     points: [
-      "Architected .NET 8 services and React flows for daily domestic transfers.",
-      "Automated CI/CD with Azure DevOps and GitHub Actions for zero-downtime releases to AWS ECS Fargate and Azure App Services.",
-      "Built production AI agents for customer and engineering teams.",
+      "Building trade finance journeys with Next.js and NestJS.",
+      "Built ASP.NET Core BFF services and React flows for domestic payments, and owned the multi-signatory approval feature end to end.",
+      "Built international transfer flows with Next.js, GraphQL and a .NET 8 API.",
+      "Automated CI/CD with GitHub Actions for zero-downtime releases to AWS ECS Fargate and Azure App Services.",
+      "Built AI agents for complaint triage, pull request checks and sprint reporting.",
     ],
   },
   {
@@ -95,11 +104,11 @@ export const experience = [
 ];
 
 export const skills = [
-  { group: "Agentic AI and LLMs", items: ["Pydantic AI", "Claude on AWS Bedrock", "Portkey AI Gateway", "Langfuse", "M365 Copilot Studio", "Multi-agent RAG", "Function calling", "pgvector"] },
-  { group: "Backend", items: ["C#", ".NET 8", ".NET Core", "Web API / BFF", "REST", "GraphQL", "Event-driven patterns", "Microservices"] },
-  { group: "Frontend", items: ["React", "Next.js", "TypeScript", "Redux Toolkit", "Zustand", "Tailwind CSS", "WCAG 2.1 AA"] },
-  { group: "Cloud and DevOps", items: ["AWS ECS Fargate", "Lambda", "S3", "SQS FIFO", "Azure App Services", "Azure Functions", "Azure Pipelines", "Key Vault", "Docker", "GitHub Actions"] },
-  { group: "Data and quality", items: ["DynamoDB", "PostgreSQL (Aurora)", "Redis", "Kafka", "xUnit", "React Testing Library", "SonarQube", "Snyk", "Honeycomb"] },
+  { group: "Agentic AI and LLMs", items: ["Pydantic AI", "Claude on AWS Bedrock", "Portkey AI Gateway", "Langfuse", "M365 Copilot Studio", "RAG", "Function calling", "pgvector"] },
+  { group: "Backend", items: ["C#", ".NET 8", ".NET Core", "ASP.NET Core Web API", "FluentValidation", "NestJS", "Node.js", "Python", "REST", "GraphQL", "Microservices", "BFF", "Event-driven architecture"] },
+  { group: "Frontend", items: ["React", "Next.js", "TypeScript", "JavaScript", "Redux Toolkit", "Redux Saga", "Zustand", "Tailwind CSS", "WCAG 2.1 AA"] },
+  { group: "Cloud and DevOps", items: ["AWS ECS Fargate", "Lambda", "S3", "Azure App Services", "Azure Functions", "Azure Pipelines", "Key Vault", "Docker", "GitHub Actions"] },
+  { group: "Data and quality", items: ["Oracle", "PostgreSQL (Aurora)", "Kafka", "xUnit", "NUnit", "Jest", "React Testing Library", "SonarQube", "Snyk", "Honeycomb"] },
   { group: "Web foundations", items: ["Laravel", "WordPress", "SEO", "UI/UX design", "Web design"] },
 ];
 

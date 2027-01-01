@@ -110,7 +110,7 @@ export function TriageDemo() {
             className="mt-1 w-full rounded-md border border-[#7d879a] bg-bg px-4 py-3 text-base"
           />
           <p className="mt-3 max-w-[56ch] text-[15px] text-soft">
-            Everything runs in your browser and nothing you type is sent anywhere. This is a small public demo, separate from the production agent, which used Pydantic AI and Claude on AWS Bedrock.
+            Everything runs in your browser and nothing you type is sent anywhere. This is a small public demo, separate from the agent I built at work, which used Pydantic AI and Claude on AWS Bedrock.
           </p>
         </div>
         <div className="rounded-md bg-bg p-6 md:p-9" aria-live="polite">
