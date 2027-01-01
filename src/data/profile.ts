@@ -2,7 +2,7 @@
 
 export const profile = {
   name: "Vishnu Prakash Dwivedi",
-  role: "Full-Stack & AI Systems Engineer",
+  role: "Full-Stack Engineer",
   location: "Bengaluru, India",
   email: "vishnukushinagar@gmail.com",
   links: [
