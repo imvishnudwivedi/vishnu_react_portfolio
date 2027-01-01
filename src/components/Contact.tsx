@@ -3,16 +3,36 @@
 import { useState } from "react";
 import { profile } from "@/data/profile";
 
+// Public Web3Forms key: it can only send mail to the address it was created for.
+const formKey = "006b5d96-3c0a-4368-9b26-d11ba2359d0a";
 const field = "mt-1 w-full rounded-md border border-[#7d879a] bg-bg px-4 py-3 text-base";
 
 export function Contact() {
   const [copied, setCopied] = useState<"" | "yes" | "no">("");
+  const [status, setStatus] = useState<"" | "sending" | "sent" | "failed">("");
 
-  function submit(e: React.FormEvent<HTMLFormElement>) {
+  async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const d = new FormData(e.currentTarget);
-    const body = `${d.get("message")}\n\n${d.get("name")}`;
-    window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(String(d.get("subject")))}&body=${encodeURIComponent(body)}`;
+    if (status === "sending") return;
+    const form = e.currentTarget;
+    const data = new FormData(form);
+    data.append("access_key", formKey);
+    data.append("from_name", "Portfolio contact form");
+    setStatus("sending");
+    try {
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { Accept: "application/json" },
+        body: data,
+        signal: AbortSignal.timeout(20000),
+      });
+      const result = await res.json();
+      if (!res.ok || !result.success) throw new Error(result.message);
+      form.reset();
+      setStatus("sent");
+    } catch {
+      setStatus("failed");
+    }
   }
 
   async function copy() {
@@ -50,11 +70,22 @@ export function Contact() {
       </div>
       <form onSubmit={submit} className="grid gap-5">
         <label className="font-semibold">Your name<input id="name" name="name" required autoComplete="name" className={field} /></label>
+        <label className="font-semibold">Your email<input id="email" name="email" type="email" required autoComplete="email" className={field} /></label>
         <label className="font-semibold">Subject<input id="subject" name="subject" required className={field} /></label>
         <label className="font-semibold">Message<textarea id="message" name="message" required rows={5} className={field} /></label>
+        {/* Hidden from people; bots that tick it are dropped. */}
+        <input type="checkbox" name="botcheck" tabIndex={-1} aria-hidden="true" className="hidden" />
         <div>
-          <button type="submit" className="min-h-12 rounded-md bg-ink px-6 font-bold text-bg hover:opacity-90">Write email</button>
-          <p className="mt-3 text-[15px] text-soft">This opens your email app with the message ready to send.</p>
+          <button type="submit" disabled={status === "sending"} className="min-h-12 rounded-md bg-ink px-6 font-bold text-bg hover:opacity-90 disabled:opacity-60">
+            {status === "sending" ? "Sending…" : "Send message"}
+          </button>
+          <p role="status" className="mt-3 font-semibold">
+            {status === "sent" && "Message sent. Thank you, I will reply by email."}
+            {status === "failed" && (
+              <>Your message was not sent. Try again, or email me at <a href={`mailto:${profile.email}`} className="underline [overflow-wrap:anywhere]">{profile.email}</a>.</>
+            )}
+          </p>
+          <p className="mt-2 text-[15px] text-soft">Messages are delivered to my inbox through Web3Forms.</p>
         </div>
       </form>
     </div>
