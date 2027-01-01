@@ -140,7 +140,7 @@ export default function Home() {
           <div>
             <h2 className={h2}>Education</h2>
             <ul className="mt-8">
-              {education.map((e) => (
+              {education.slice(0, 1).map((e) => (
                 <li key={e.degree} className="border-t border-line py-4">
                   <h3 className="text-lg font-semibold">{e.degree}</h3>
                   <p className="mt-1 text-soft">{e.school}, {e.period}{e.note && `. ${e.note}`}</p>

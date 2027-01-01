@@ -112,6 +112,7 @@ export const certifications: { name: string; href?: string }[] = [
   { name: "GitHub Actions CI/CD Specialist" },
 ];
 
+// The home page shows only the first entry; the resume shows all of them.
 export const education = [
   { degree: "Master of Computer Applications (MCA)", school: "Graphic Era University, Dehradun", period: "2015 – 2017", note: "CGPA 8.11 / 10" },
   { degree: "PGDCA", school: "Dr. C.V. Raman University, Bilaspur", period: "2014 – 2015" },
