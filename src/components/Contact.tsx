@@ -17,7 +17,9 @@ export function Contact() {
     const form = e.currentTarget;
     const data = new FormData(form);
     data.append("access_key", formKey);
-    data.append("from_name", "Portfolio contact form");
+    // These two lines are what shows in the inbox list.
+    data.append("from_name", `${data.get("name")} (via portfolio)`);
+    data.set("subject", `Portfolio: ${data.get("subject")}`);
     setStatus("sending");
     try {
       const res = await fetch("https://api.web3forms.com/submit", {
