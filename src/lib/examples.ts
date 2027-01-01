@@ -1,0 +1,48 @@
+// Labelled examples the in-browser model compares a complaint with. Add more to improve it.
+export const examples: Record<string, string[]> = {
+  Fraud: [
+    "There are purchases on my card that I never made.",
+    "Somebody hacked my account and stole my money.",
+    "I was tricked by a caller who said they were from the bank.",
+    "I clicked a link in a fake message and entered my password.",
+    "My card was stolen and someone is using it.",
+    "A transfer left my account without my permission.",
+    "I think I have been scammed by a seller who disappeared.",
+  ],
+  Payments: [
+    "My transfer has not arrived yet.",
+    "I paid a bill twice by mistake because the payment repeated.",
+    "You charged me a fee that should not be there.",
+    "The refund has still not reached my account.",
+    "I sent money to the wrong account number.",
+    "My scheduled payment did not go out on time.",
+    "My wages were due today but the balance has not changed.",
+  ],
+  "Digital support": [
+    "The app crashes every time I open it.",
+    "I forgot my password and the reset does not work.",
+    "The website is slow and the page does not load.",
+    "I cannot find the button to download a statement.",
+    "The new design of the app is hard to use.",
+    "I am not receiving the login code on my phone.",
+    "Online banking shows an error message.",
+  ],
+  "Financial assistance": [
+    "I lost my job and cannot make my repayments.",
+    "I am struggling to pay my mortgage this month.",
+    "I am ill and need more time to pay my loan.",
+    "My debts are too much and I cannot keep up.",
+    "My income has dropped and I need a payment plan.",
+    "I may lose my home because I am behind on the loan.",
+    "I cannot afford the minimum payment on my credit card.",
+  ],
+  "Customer service": [
+    "The person on the phone was rude to me.",
+    "I waited an hour in the branch.",
+    "Nobody calls me back when I ask for help.",
+    "The staff gave me the wrong information.",
+    "The branch near me has closed and I am unhappy.",
+    "I was kept on hold and then the call was cut off.",
+    "Your employee was very helpful and kind.",
+  ],
+};
