@@ -72,7 +72,7 @@ export const work: Work[] = [
 export const experience = [
   {
     period: "Mar 2023 – Present",
-    role: "Full-Stack Engineer",
+    role: "Full-Stack Engineer (IT Analyst)",
     company: "Tata Consultancy Services",
     note: "Client: a major Australian bank",
     points: [
@@ -84,22 +84,28 @@ export const experience = [
     ],
   },
   {
-    period: "2021 – 2023",
-    role: "Web Developer",
-    company: "Foray Software Pvt. Ltd.",
+    period: "Nov 2021 – Feb 2023",
+    role: "Software Developer",
+    company: "Foray Software Private Limited",
     points: ["Built modular React components and managed Azure App Service CI/CD pipelines, making release cycles 25% faster."],
   },
   {
-    period: "2019 – 2021",
-    role: "Web Developer",
+    period: "Apr 2019 – Oct 2021",
+    role: "Developer",
     company: "Doozie Software Solutions",
-    points: ["Delivered web apps with React, Node.js and REST APIs, and kept Azure environments at 99.9% uptime."],
+    points: ["Developed dynamic websites with WordPress and Laravel for e-commerce and education clients, delivering 10+ projects from UI to backend integration and deployment."],
   },
   {
-    period: "2017 – 2019",
+    period: "Oct 2018 – Jan 2019",
     role: "Frontend Developer",
-    company: "Nvest Global & Ethical",
+    company: "Nvest Global Enterprises Inc.",
     points: ["Developed responsive financial dashboards and market data tickers with JavaScript and modular CSS."],
+  },
+  {
+    period: "Jul 2017 – Aug 2018",
+    role: "Web Developer",
+    company: "Ethical Solution",
+    points: ["Delivered custom responsive websites for multiple local businesses."],
   },
 ];
 
@@ -117,8 +123,9 @@ export const certifications: { name: string; href?: string }[] = [
   { name: "Claude Certified Developer – Foundations (CCDV-F)" },
   { name: "Microsoft Certified: Azure Developer Associate (AZ-204)" },
   { name: "AWS Certified Developer – Associate" },
-  { name: "GitHub Certified: Agentic AI Dev & Copilot Credential" },
-  { name: "GitHub Actions CI/CD Specialist" },
+  { name: "AWS Certified Machine Learning Engineer – Associate" },
+  { name: "GitHub Certified: Agentic AI Developer" },
+  { name: "GitHub Certifications: Copilot, Actions, Foundations" },
 ];
 
 // The home page shows only the first entry; the resume shows all of them.
