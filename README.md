@@ -1,5 +1,7 @@
 # Vishnu Prakash Dwivedi: portfolio
 
+Live: https://vishnu-dwivedi-portfolio.vercel.app
+
 Next.js 16, React 19, TypeScript and Tailwind CSS 4. Builds to a static site.
 
 ## Run
