@@ -121,11 +121,12 @@ export const skills = [
 // Add a verification link to any entry: { name: "...", href: "https://..." }
 export const certifications: { name: string; href?: string }[] = [
   { name: "Claude Certified Developer – Foundations (CCDV-F)" },
+  { name: "Microsoft Certified: Azure Developer Associate (AZ-204)" },
   { name: "AWS Certified Developer – Associate" },
   { name: "AWS Certified Machine Learning Engineer – Associate" },
   { name: "GitHub Certified: Agentic AI Developer" },
-  { name: "GitHub Certifications: Copilot, Actions, Foundations" },
-  { name: "Microsoft Certified: Azure Developer Associate (AZ-204), Oct 2025 – Oct 2026" },
+  { name: "GitHub Certifications: Advanced Security, Copilot, Actions, Foundations" },
+  { name: "Microsoft Certified: Azure AI Engineer Associate (AI-102), Dec 2025 – Dec 2026" },
 ];
 
 // The home page shows only the first entry; the resume shows all of them.
