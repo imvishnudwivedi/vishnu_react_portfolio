@@ -5,7 +5,7 @@ export const metadata: Metadata = { title: `Resume | ${profile.name}`, robots: {
 
 const h2 = "mt-6 border-b border-line pb-1 text-lg font-bold";
 
-// Source of public/resume.pdf. See README for how to regenerate it.
+// Short web version of the resume. public/resume.pdf is a separate file; see README.
 export default function Resume() {
   return (
     <main className="mx-auto max-w-[800px] px-5 py-10 text-[14px] leading-normal print:max-w-none print:p-0 print:text-[10.5pt]">

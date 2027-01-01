@@ -27,7 +27,7 @@ Rules in `src/lib/triage.ts` mask personal details and set urgency. If the visit
 
 ## Resume PDF
 
-`public/resume.pdf` is printed from the `/resume` page. After editing `profile.ts`, open http://localhost:3000/resume, print it with "Save as PDF", and replace the file.
+`public/resume.pdf` is the full resume, made outside this repository, with the phone number removed because the site is public. Replace the file when the resume changes. The `/resume` page is a shorter web version built from `profile.ts`.
 
 ## Publish
 
