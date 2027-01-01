@@ -44,7 +44,7 @@ export default function Home() {
               alt={`Portrait of ${profile.name}`}
               fill
               preload
-              className="object-cover object-[50%_20%]"
+              className="object-cover object-top"
             />
           </div>
         </section>

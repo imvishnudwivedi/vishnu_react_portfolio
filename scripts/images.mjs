@@ -8,7 +8,7 @@ const [photo, shots] = process.argv.slice(2);
 if (!photo || !shots) throw new Error("Usage: node scripts/images.mjs <photo> <screenshots folder>");
 
 await mkdir("public/sites", { recursive: true });
-await sharp(photo).resize(960, 960).webp({ quality: 84 }).toFile("public/vishnu.webp");
+await sharp(photo).resize(1200, 1200).webp({ quality: 84 }).toFile("public/vishnu.webp");
 
 const data = await readFile("src/data/profile.ts", "utf8");
 const names = [...data.matchAll(/image: "([^"]+)"/g)].map((m) => m[1]);
